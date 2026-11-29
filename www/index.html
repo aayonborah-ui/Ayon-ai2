@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>AYON AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b18;color:white;
+ font-family:Arial,sans-serif;height:100vh;
+ display:flex;flex-direction:column
+}
+header{
+ padding:18px;background:#10162a;
+ border-bottom:1px solid #292e50;
+ display:flex;justify-content:space-between;
+ align-items:center
+}
+.logo{font-size:24px;font-weight:bold;color:#9b8cff}
+.status{font-size:12px;color:#5ee6ad}
+select{
+ background:#202844;color:white;
+ padding:8px;border-radius:8px
+}
+#chat{flex:1;overflow-y:auto;padding:18px}
+.welcome{text-align:center;margin-top:55px}
+.welcome h1{color:#a895ff;font-size:34px}
+.welcome p{color:#aab1ca}
+.message{
+ padding:13px 16px;border-radius:16px;
+ margin:12px 0;max-width:85%;
+ line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+.user{background:#5748b9;margin-left:auto}
+.bot{background:#171f38;border:1px solid #343c61}
+.label{color:#a895ff;font-size:11px;margin-bottom:5px}
+footer{
+ padding:12px;background:#10162a;
+ display:flex;gap:8px
+}
+input{
+ flex:1;min-width:0;padding:14px;
+ border-radius:12px;border:1px solid #444c73;
+ background:#202844;color:white;font-size:15px
+}
+button{
+ border:0;border-radius:12px;padding:12px 17px;
+ background:linear-gradient(135deg,#775cff,#368bff);
+ color:white;font-weight:bold
+}
+.note{
+ color:#7f89a8;font-size:11px;
+ text-align:center;padding:8px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">✦ AYON AI</div>
+  <div class="status">● Ready to chat</div>
+ </div>
+ <select id="language">
+  <option value="en">English</option>
+  <option value="as">অসমীয়া</option>
+ </select>
+</header>
+
+<main id="chat">
+ <div class="welcome" id="welcome">
+  <h1>AYON AI</h1>
+  <p id="welcomeText">
+   Hello! I'm AYON AI. How can I help you?
+  </p>
+ </div>
+</main>
+
+<footer>
+ <input id="message" placeholder="Ask AYON AI anything...">
+ <button id="send">Send</button>
+</footer>
+
+<div class="note">AYON AI • Your personal AI assistant</div>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+const send=document.getElementById("send");
+const language=document.getElementById("language");
+
+language.addEventListener("change",()=>{
+ document.getElementById("welcomeText").textContent=
+ language.value==="as"
+ ? "নমস্কাৰ! মই AYON AI। আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ?"
+ : "Hello! I'm AYON AI. How can I help you?";
+ input.placeholder=language.value==="as"
+ ? "আপোনাৰ প্ৰশ্ন লিখক..."
+ : "Ask AYON AI anything...";
+});
+
+function addMessage(text,type,name){
+ const box=document.createElement("div");
+ box.className="message "+type;
+ const label=document.createElement("div");
+ label.className="label";
+ label.textContent=name;
+ const content=document.createElement("div");
+ content.textContent=text;
+ box.append(label,content);
+ chat.appendChild(box);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function replyTo(message){
+ const text=message.toLowerCase();
+ const assamese=language.value==="as";
+
+ if(text.includes("hello")||text.includes("hi"))
+  return assamese
+  ?"নমস্কাৰ! মই AYON AI। আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ?"
+  :"Hello! Welcome to AYON AI. How can I help you?";
+
+ if(text.includes("who are you"))
+  return assamese
+  ?"মই AYON AI, আপোনাৰ ব্যক্তিগত AI সহায়ক।"
+  :"I am AYON AI, your personal AI assistant.";
+
+ if(text.includes("ayon"))
+  return assamese
+  ?"AYON AI আপোনাৰ নিজৰ AI সহায়ক!"
+  :"AYON AI is your personal AI assistant!";
+
+ return assamese
+ ?"ধন্যবাদ! এইটো AYON AI-ৰ ডেমো সংস্কৰণ।"
+ :"Thanks! This is the AYON AI demo. A real AI connection will be added next.";
+}
+
+function sendMessage(){
+ const message=input.value.trim();
+ if(!message)return;
+
+ document.getElementById("welcome").style.display="none";
+ addMessage(message,"user","YOU");
+ input.value="";
+ send.disabled=true;
+
+ setTimeout(()=>{
+  addMessage(replyTo(message),"bot","AYON AI");
+  send.disabled=false;
+ },500);
+}
+
+send.addEventListener("click",sendMessage);
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
