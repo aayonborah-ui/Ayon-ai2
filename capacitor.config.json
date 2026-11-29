@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.ayon.ai",
+  "appName": "AYON AI",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
